@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创业者合规与法律工具箱</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                FounderLegal
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="active">总览</a></li>
+                <li><a href="#tools">核心工具</a></li>
+                <li><a href="#cases">商业案例</a></li>
+                <li><a href="#consultation">法务咨询</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="section active">
+        <div class="hero">
+            <div class="container">
+                <h1>为创业者构建合规护城河</h1>
+                <p class="subtitle">股权分配 · 知识产权 · 劳动用工 · 商业合同的数字化合规工具箱</p>
+            </div>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number">合规</div>
+                <div class="stat-label">预防 90% 早期风险</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">股权</div>
+                <div class="stat-label">科学分配与退出机制</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">知产</div>
+                <div class="stat-label">核心资产全面保护</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tools" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>核心合规工具</h2>
+                <p>量化创业风险，提供决策支持</p>
+            </div>
+            
+            <div class="tool-card">
+                <div class="tool-header">
+                    <h3>创业者职业规划与成本计算器</h3>
+                    <p>评估辞职创业的真实机会成本与期权/股权预期收益</p>
+                </div>
+                <div class="calculator-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>放弃的当前年薪 (万元)</label>
+                            <input type="number" id="currentSalary" placeholder="例如：50">
+                        </div>
+                        <div class="form-group">
+                            <label>预期创业/深耕年限 (年)</label>
+                            <input type="number" id="startupYears" placeholder="例如：3">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>个人先期投入资金 (万元)</label>
+                            <input type="number" id="investAmount" placeholder="例如：100">
+                        </div>
+                        <div class="form-group">
+                            <label>预计获得股权/期权比例 (%)</label>
+                            <input type="number" id="equityShare" placeholder="例如：20">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>公司预期估值/退出目标 (万元)</label>
+                        <input type="number" id="expectedValuation" placeholder="例如：5000">
+                    </div>
+                    <button class="btn-primary" onclick="calculateCareer()">生成规划分析报告</button>
+                </div>
+                <div id="careerResult" class="result-box" style="display:none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cases" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>商业法律案例库</h2>
+                <p>前车之鉴，避免踩坑</p>
+            </div>
+            <div class="filter-tabs">
+                <button class="tab-btn active" onclick="filterCases('all')">全部</button>
+                <button class="tab-btn" onclick="filterCases('股权分配')">股权分配</button>
+                <button class="tab-btn" onclick="filterCases('知识产权')">知识产权</button>
+                <button class="tab-btn" onclick="filterCases('劳动用工')">劳动用工</button>
+            </div>
+            <div class="cases-grid" id="casesList"></div>
+        </div>
+    </section>
+
+    <section id="consultation" class="section">
+        <div class="container">
+            <div class="consultation-form">
+                <h2>对接专业法务</h2>
+                <p class="section-desc">描述您的商业模式或遇到的法律风险，获取初步专业评估。</p>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>公司名称/项目代号</label>
+                        <input type="text" id="companyName" placeholder="选填">
+                    </div>
+                    <div class="form-group">
+                        <label>联系方式</label>
+                        <input type="text" id="userContact" placeholder="手机号或工作邮箱">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>需求领域</label>
+                    <select id="questionCategory">
+                        <option value="">请选择核心诉求</option>
+                        <option value="equity">合伙人协议与股权架构</option>
+                        <option value="ip">商标/专利/软著申请</option>
+                        <option value="contract">商业合同起草与审查</option>
+                        <option value="labor">期权池设立与竞业协议</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>背景描述</label>
+                    <textarea id="questionDesc" rows="4" placeholder="请简述您目前的阶段和遇到的具体法律问题..."></textarea>
+                </div>
+                <button class="btn-primary" onclick="alert('需求已提交，法务专家将在24小时内与您联系。')">提交评估</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 FounderLegal 创业者法律工具箱. 提供商业级合规参考。</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
